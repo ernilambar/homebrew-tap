@@ -4,8 +4,8 @@
 class Zaid < Formula
   desc "AI-powered CLI toolkit"
   homepage "https://github.com/ernilambar/zaid"
-  url "https://github.com/ernilambar/zaid/releases/download/v2.0.1/zaid-darwin-arm64"
-  sha256 "5bd56c71dfff6d54704b544bdc35d3a112d82463712d07c581542a77ec8ccb3e"
+  url "https://github.com/ernilambar/zaid/releases/download/v3.0.0/zaid-darwin-arm64"
+  sha256 "047d2f09483dc58c854d1aae6e78539ede045e54e5c443e413513a6220be6604"
   license "MIT"
 
   depends_on arch: :arm64
