@@ -34,7 +34,6 @@ brew trust ernilambar/tap
 | [kaze](https://github.com/ernilambar/kaze) | Lightweight code and plain text editor. |
 | [stade](https://github.com/ernilambar/stade) | Run background scripts as launch agents. |
 | [teak](https://github.com/ernilambar/teak) | Fast, lightweight text editor. |
-| [termiz](https://github.com/ernilambar/termiz) | Minimal, GPU-accelerated terminal emulator. |
 
 A plain `brew uninstall --cask <name>` leaves app settings alone. Adding `--zap`
 removes them too. For editors such as [kaze](https://github.com/ernilambar/kaze)
