@@ -1,6 +1,6 @@
 cask "termiz" do
-  version "0.1.1"
-  sha256 "72b2833a69c59cf581fa3f5089b77403f8f63e022641f9bb8fcad29d8d17c1d1"
+  version "0.1.2"
+  sha256 "69f559d2cf084373b0b7f0815a9a633449f5582e5d13ee51e3c3f0906a80f5fe"
 
   url "https://github.com/ernilambar/termiz/releases/download/v#{version}/Termiz-macos-arm64.zip"
   name "Termiz"
