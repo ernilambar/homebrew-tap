@@ -1,6 +1,6 @@
 cask "teak" do
-  version "0.2.9"
-  sha256 "0f27477c9b7cbc2f7538c9f16fe69c6ce1dd652e8bb32a0fb3c6fd7ec5bad04f"
+  version "0.2.10"
+  sha256 "522306e611b69c73f59f3a4004769e8e3eb672e71f33cdc238047b0156ebf20e"
 
   url "https://github.com/ernilambar/teak/releases/download/v#{version}/Teak-macos-arm64.zip"
   name "Teak"
