@@ -4,7 +4,7 @@ cask "tersy" do
 
   url "https://github.com/ernilambar/tersy/releases/download/v#{version}/Tersy-macos-arm64.zip"
   name "Tersy"
-  desc "Clean up your writing and draft emails that sound like you"
+  desc "Simple app that fixes your grammar fast and makes your writing better"
   homepage "https://github.com/ernilambar/tersy"
 
   livecheck do
