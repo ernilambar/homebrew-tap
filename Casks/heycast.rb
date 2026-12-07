@@ -1,6 +1,6 @@
 cask "heycast" do
-  version "0.2.6"
-  sha256 "29d036ccd223f7056d28d19ff648b4a85fbcfeacfe3d37d8e26ff81dedd1dbeb"
+  version "0.2.7"
+  sha256 "4dfff4b74f39ca9990ef7066586f39f4172d84d6e0da69b4b595b2e88338bb17"
 
   url "https://github.com/ernilambar/heycast/releases/download/v#{version}/Heycast-macos-arm64.zip"
   name "Heycast"
