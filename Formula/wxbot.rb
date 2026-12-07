@@ -4,8 +4,8 @@
 class Wxbot < Formula
   desc "AI weather assistant in your terminal"
   homepage "https://github.com/ernilambar/wxbot"
-  url "https://github.com/ernilambar/wxbot/releases/download/v0.3.1/wxbot-darwin-arm64"
-  sha256 "8889ed63f04c4f6576ec75da0c67347b6b6cecbaca637b4da3847aa8a8e3da0f"
+  url "https://github.com/ernilambar/wxbot/releases/download/v0.3.2/wxbot-darwin-arm64"
+  sha256 "8859c1e87ff06be1b3f77060b082cb5809b89ab78935c2f968af09c8bd2811bd"
   license "MIT"
 
   depends_on arch: :arm64
