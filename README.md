@@ -15,6 +15,7 @@ brew trust ernilambar/tap
 
 | Formula | Description |
 |---------|-------------|
+| [depknot](https://github.com/ernilambar/depknot) | Dependency update advisor for Composer, npm, and pnpm. |
 | [domradar](https://github.com/ernilambar/domradar) | CLI tool to check domain name availability. |
 | [epfix](https://github.com/ernilambar/epfix) | Fix episode names in place. |
 | [eyep](https://github.com/ernilambar/eyep) | Inspect geographical and network details for an IP address or local machine. |
