@@ -4,8 +4,8 @@
 class Depknot < Formula
   desc "Dependency update advisor for Composer, npm, and pnpm"
   homepage "https://github.com/ernilambar/depknot"
-  url "https://github.com/ernilambar/depknot/releases/download/v0.1.0/depknot-darwin-arm64"
-  sha256 "8ec3310c3959eb3cc645eaf3d445773a1f7a4aaa3ebd5454e461b7a35ed38177"
+  url "https://github.com/ernilambar/depknot/releases/download/v0.1.1/depknot-darwin-arm64"
+  sha256 "a48afe750fcb96bdccf268a70ea33beab6f091db104f89a23f8451f90dc1f0c6"
   license "MIT"
 
   depends_on arch: :arm64
