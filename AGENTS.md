@@ -11,6 +11,10 @@ The `bin/` directory contains helper scripts for managing formulae and casks:
 
 All four scripts strip a leading `v` from the version argument and exit non-zero if `brew style` fails. `add-cask`, `release-cask` and `release-formula` abort if a downloaded file's sha256 differs from GitHub's published digest.
 
+## Automated bumps
+
+`.github/workflows/bump.yml` runs `bin/release-formula` (or `bin/release-cask` with `kind=cask`) on `workflow_dispatch` and pushes a `Bump <name> to <version>` commit to `main`. Project release workflows trigger it with `gh workflow run bump.yml --repo ernilambar/homebrew-tap -f formula=<name> -f version=<version>`, using a fine-grained PAT (`HOMEBREW_TAP_TOKEN`, Actions: read and write on this repo only).
+
 ## Commit messages
 
 Never add `Co-Authored-By:` trailers, or any attribution to AI assistants or third parties, to commit messages in this repo. GitHub credits `Co-Authored-By` addresses as co-authors and lists them in the repository's Contributors sidebar.

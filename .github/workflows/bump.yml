@@ -1,0 +1,62 @@
+name: Bump
+
+# Triggered by each project's release workflow:
+#   gh workflow run bump.yml --repo ernilambar/homebrew-tap -f formula=<name> -f version=<version>
+on:
+  workflow_dispatch:
+    inputs:
+      formula:
+        description: Formula or cask name
+        required: true
+        type: string
+      version:
+        description: New version, with or without a leading v
+        required: true
+        type: string
+      kind:
+        description: What to bump
+        type: choice
+        options: [formula, cask]
+        default: formula
+
+permissions:
+  contents: write
+
+# Serialize bumps so concurrent releases do not race to push to main.
+concurrency:
+  group: bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    # The release scripts finish with `brew style`, which needs Homebrew.
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Validate inputs
+        env:
+          NAME: ${{ inputs.formula }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          [[ "$NAME" =~ ^[a-z0-9][a-z0-9-]*$ ]] || { echo "::error::invalid name: $NAME"; exit 1; }
+          [[ "$VERSION" =~ ^v?[0-9]+(\.[0-9]+)*([-+][0-9A-Za-z.-]+)?$ ]] || { echo "::error::invalid version: $VERSION"; exit 1; }
+
+      - name: Bump
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ inputs.formula }}
+          VERSION: ${{ inputs.version }}
+          KIND: ${{ inputs.kind }}
+        run: bin/release-"$KIND" "$NAME" "$VERSION"
+
+      - name: Commit and push
+        env:
+          NAME: ${{ inputs.formula }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Bump $NAME to ${VERSION#v}"
+          git push
