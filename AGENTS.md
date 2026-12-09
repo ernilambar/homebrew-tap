@@ -13,7 +13,7 @@ All four scripts strip a leading `v` from the version argument and exit non-zero
 
 ## Automated bumps
 
-`.github/workflows/bump.yml` runs `bin/release-formula` (or `bin/release-cask` with `kind=cask`) on `workflow_dispatch` and pushes a `Bump <name> to <version>` commit to `main`. Project release workflows trigger it with `gh workflow run bump.yml --repo ernilambar/homebrew-tap -f formula=<name> -f version=<version>`, using a fine-grained PAT (`HOMEBREW_TAP_TOKEN`, Actions: read and write on this repo only). It only updates existing files; adding a formula or cask stays manual (`bin/add-*`). See README.md#automated-releases.
+`.github/workflows/bump.yml` runs `bin/release-formula` (or `bin/release-cask` with `kind=cask`) on `workflow_dispatch` and pushes a `Bump <name> to <version>` commit to `main`. Project release workflows trigger it with `gh workflow run bump.yml --repo ernilambar/homebrew-tap -f formula=<name> -f version=<version>`, using a fine-grained PAT (`HOMEBREW_TAP_TOKEN`, Actions: read and write on this repo only). It only updates existing files; adding a formula or cask stays manual (`bin/add-*`). See docs/development.md#automated-releases.
 
 ## Commit messages
 

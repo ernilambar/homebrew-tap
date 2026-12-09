@@ -88,4 +88,4 @@ File.write(formula_path, template)
 puts "Wrote #{formula_path}"
 abort "brew style failed for #{formula_path}" unless system("brew", "style", formula_path)
 
-puts "\nNext: sanity-check it (see README.md#adding-a-new-formula), then add it to the Formulae table."
+puts "\nNext: sanity-check it (see docs/development.md#adding-a-new-formula), then add it to the Formulae table."

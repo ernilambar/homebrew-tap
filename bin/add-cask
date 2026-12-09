@@ -138,5 +138,5 @@ File.write(cask_path, template)
 puts "Wrote #{cask_path}"
 abort "brew style failed for #{cask_path}" unless system("brew", "style", cask_path)
 
-puts "\nNext: fill in the zap trash path, audit it (see README.md#adding-a-new-cask)," \
+puts "\nNext: fill in the zap trash path, audit it (see docs/development.md#adding-a-new-cask)," \
      "\nthen add it to the Casks table."
