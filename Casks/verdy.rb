@@ -1,6 +1,6 @@
 cask "verdy" do
-  version "0.1.0"
-  sha256 "e5f03cbb6bb1a9677b34da41097ba4bb36885039bc8785e25a13b8d2d860a02d"
+  version "0.1.1"
+  sha256 "c6d8b8959314a3d6f44976b66a1f977a30c5b5a1faf0b64004e63a851d41ccb4"
 
   url "https://github.com/ernilambar/verdy/releases/download/v#{version}/Verdy-macos-arm64.zip"
   name "Verdy"
