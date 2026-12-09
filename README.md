@@ -59,6 +59,45 @@ After editing a formula:
 brew install --build-from-source ernilambar/tap/glot
 ```
 
+### Automated releases
+
+`.github/workflows/bump.yml` updates an existing formula or cask when its upstream project publishes a release. It runs `bin/release-formula` (or `bin/release-cask`), which checks the sha256 against GitHub's digest and runs `brew style`, then pushes `Bump <name> to <version>` to `main`.
+
+It only updates. Adding a new formula or cask stays manual (see below): it needs a description, `zap trash:` paths for casks, a README row, and an audit.
+
+**Hook up a project** by adding this as the last step of the job that publishes its GitHub release. Use the tap name (`glot`, not `glot-cli`), and add `-f kind=cask` for casks:
+
+```yaml
+- name: Bump Homebrew tap
+  env:
+    GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+  run: |
+    gh workflow run bump.yml --repo ernilambar/homebrew-tap \
+      -f formula=<name> -f version="${GITHUB_REF_NAME#v}"
+```
+
+**Token:** `HOMEBREW_TAP_TOKEN` is a fine-grained PAT that covers only this repo, with **Actions: Read and write**. Set it as a repo secret in each upstream project:
+
+```bash
+gh secret set HOMEBREW_TAP_TOKEN --repo ernilambar/<repo>
+```
+
+The tap workflow pushes with its own `GITHUB_TOKEN`, so the PAT can only trigger workflows here. When it expires, the bump step fails with 401 while the release itself still publishes. Create a new PAT and set it again.
+
+**Run it by hand** from the Actions tab (Bump → Run workflow), or with:
+
+```bash
+gh workflow run bump.yml --repo ernilambar/homebrew-tap -f formula=komit -f version=0.1.11
+```
+
+| Failure | Cause |
+|---|---|
+| `HTTP 401` in the upstream step | PAT expired or the secret is missing |
+| `HTTP 403` | PAT lacks Actions: Read and write |
+| `HTTP 404` | PAT doesn't cover this repo |
+| "already at version" | Already bumped (e.g. a re-run release); nothing to do |
+| sha256 mismatch or download error | Asset missing or renamed in the release |
+
 ### Adding a new formula
 
 1. **Create a release** in the upstream repo, with a binary named `<name>-darwin-arm64` attached (tag prefixed with `v`, e.g. `v1.0.0`).
@@ -81,6 +120,8 @@ brew install --build-from-source ernilambar/tap/glot
 4. **Add it to the [Formulae](#formulae) table** above.
 
 ### Releasing a new version (e.g. domradar)
+
+Automated for projects that trigger `bump.yml`; see [Automated releases](#automated-releases). The manual steps:
 
 1. **Create a new release** in the upstream repo, e.g. [ernilambar/domradar](https://github.com/ernilambar/domradar):
    - Tag must be prefixed with `v` (e.g. `v1.0.1`). The release workflow builds and publishes binaries automatically.
@@ -125,6 +166,8 @@ brew install --build-from-source ernilambar/tap/glot
    ```
 
 ### Releasing a new cask version (e.g. teak)
+
+Automated for projects that trigger `bump.yml` with `-f kind=cask`; see [Automated releases](#automated-releases). The manual steps:
 
 1. **Create a new release** in the upstream repo (tag prefixed with `v`, e.g. `v0.1.2`).
 
