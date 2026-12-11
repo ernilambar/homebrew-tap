@@ -1,6 +1,6 @@
 cask "stade" do
-  version "0.1.0"
-  sha256 "dc30c067a8162ee3800a1499f094e85511c1338dafdfeaa088b1279394cbbbd9"
+  version "0.1.1"
+  sha256 "68d1ce96d580a2624ed8d72d5b5f47c0fb2d50fb651d9a62f72b7f5b2822c184"
 
   url "https://github.com/ernilambar/stade/releases/download/v#{version}/Stade-macos-arm64.zip"
   name "Stade"
