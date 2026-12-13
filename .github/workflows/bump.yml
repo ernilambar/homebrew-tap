@@ -1,4 +1,5 @@
 name: Bump
+run-name: Bump ${{ inputs.kind || 'formula' }} ${{ inputs.formula }} to ${{ inputs.version }}
 
 # Triggered by each project's release workflow:
 #   gh workflow run bump.yml --repo ernilambar/homebrew-tap -f formula=<name> -f version=<version>
