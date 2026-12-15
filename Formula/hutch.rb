@@ -9,7 +9,7 @@ class Hutch < Formula
   license "MIT"
 
   depends_on arch: :arm64
-  depends_on :macos
+  depends_on macos: :sequoia
 
   def install
     bin.install Dir["hutch-darwin-*"].first => "hutch"
