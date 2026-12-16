@@ -13,31 +13,31 @@ brew trust ernilambar/tap
 
 ## Formulae
 
-| Formula | Description |
-|---------|-------------|
-| [depknot](https://github.com/ernilambar/depknot) | Dependency update advisor for Composer, npm, and pnpm. |
-| [domradar](https://github.com/ernilambar/domradar) | CLI tool to check domain name availability. |
-| [epfix](https://github.com/ernilambar/epfix) | Fix episode names in place. |
-| [eyep](https://github.com/ernilambar/eyep) | Inspect geographical and network details for an IP address or local machine. |
-| [glot](https://github.com/ernilambar/glot-cli) | CLI tool for translating WordPress `.po` files using any OpenAI-compatible backend. |
-| [hutch](https://github.com/ernilambar/hutch) | Turn a GitHub pull request into a local review bundle and an agent-ready prompt. |
-| [komit](https://github.com/ernilambar/komit) | AI commit messages from your staged diff. |
-| [skycast](https://github.com/ernilambar/skycast) | Terminal weather app. |
-| [uplet](https://github.com/ernilambar/uplet) | Checks if a URL is up and the page actually exists, not just a soft 404. |
-| [wxbot](https://github.com/ernilambar/wxbot) | AI weather assistant in your terminal. |
-| [zaid](https://github.com/ernilambar/zaid) | AI-powered CLI toolkit. |
+| Formula | Version | Description |
+|---------|---------|-------------|
+| [depknot](https://github.com/ernilambar/depknot) | 0.1.1 | Dependency update advisor for Composer, npm, and pnpm. |
+| [domradar](https://github.com/ernilambar/domradar) | 1.0.2 | CLI tool to check domain name availability. |
+| [epfix](https://github.com/ernilambar/epfix) | 0.1.3 | Fix episode names in place. |
+| [eyep](https://github.com/ernilambar/eyep) | 1.2.0 | Inspect geographical and network details for an IP address or local machine. |
+| [glot](https://github.com/ernilambar/glot-cli) | 2.0.0 | CLI tool for translating WordPress `.po` files using any OpenAI-compatible backend. |
+| [hutch](https://github.com/ernilambar/hutch) | 0.1.2 | Turn a GitHub pull request into a local review bundle and an agent-ready prompt. |
+| [komit](https://github.com/ernilambar/komit) | 0.1.12 | AI commit messages from your staged diff. |
+| [skycast](https://github.com/ernilambar/skycast) | 1.0.5 | Terminal weather app. |
+| [uplet](https://github.com/ernilambar/uplet) | 1.0.1 | Checks if a URL is up and the page actually exists, not just a soft 404. |
+| [wxbot](https://github.com/ernilambar/wxbot) | 0.3.3 | AI weather assistant in your terminal. |
+| [zaid](https://github.com/ernilambar/zaid) | 3.0.5 | AI-powered CLI toolkit. |
 
 ## Casks
 
-| Cask | Description |
-|------|-------------|
-| [chatmio](https://github.com/ernilambar/chatmio) | Desktop client for OpenAI-compatible chat APIs. |
-| [heycast](https://github.com/ernilambar/heycast) | Keyboard-driven launcher palette. |
-| [kaze](https://github.com/ernilambar/kaze) | Lightweight code and plain text editor. |
-| [stade](https://github.com/ernilambar/stade) | Run background scripts as launch agents. |
-| [teak](https://github.com/ernilambar/teak) | Fast, lightweight text editor. |
-| [termiz](https://github.com/ernilambar/termiz) | Clean, configurable terminal. |
-| [verdy](https://github.com/ernilambar/verdy) | Fixes your grammar fast and makes your writing better. |
+| Cask | Version | Description |
+|------|---------|-------------|
+| [chatmio](https://github.com/ernilambar/chatmio) | 0.1.3 | Desktop client for OpenAI-compatible chat APIs. |
+| [heycast](https://github.com/ernilambar/heycast) | 0.2.9 | Keyboard-driven launcher palette. |
+| [kaze](https://github.com/ernilambar/kaze) | 0.1.9 | Lightweight code and plain text editor. |
+| [stade](https://github.com/ernilambar/stade) | 0.1.1 | Run background scripts as launch agents. |
+| [teak](https://github.com/ernilambar/teak) | 0.2.10 | Fast, lightweight text editor. |
+| [termiz](https://github.com/ernilambar/termiz) | 0.1.2 | Clean, configurable terminal. |
+| [verdy](https://github.com/ernilambar/verdy) | 0.1.1 | Fixes your grammar fast and makes your writing better. |
 
 A plain `brew uninstall --cask <name>` leaves app settings alone. Adding `--zap`
 removes them too. For editors such as [kaze](https://github.com/ernilambar/kaze)

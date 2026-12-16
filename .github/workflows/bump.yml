@@ -52,6 +52,13 @@ jobs:
           KIND: ${{ inputs.kind }}
         run: bin/release-"$KIND" "$NAME" "$VERSION"
 
+      - name: Update README version
+        env:
+          NAME: ${{ inputs.formula }}
+          VERSION: ${{ inputs.version }}
+          KIND: ${{ inputs.kind }}
+        run: bin/update-readme-version "$KIND" "$NAME" "$VERSION"
+
       - name: Commit and push
         env:
           NAME: ${{ inputs.formula }}

@@ -8,7 +8,7 @@ brew install --build-from-source ernilambar/tap/glot
 
 ## Automated releases
 
-`.github/workflows/bump.yml` updates an existing formula or cask when its upstream project publishes a release. It runs `bin/release-formula` (or `bin/release-cask`), which checks the sha256 against GitHub's digest and runs `brew style`, then pushes `Bump <name> to <version>` to `main`.
+`.github/workflows/bump.yml` updates an existing formula or cask when its upstream project publishes a release. It runs `bin/release-formula` (or `bin/release-cask`), which checks the sha256 against GitHub's digest and runs `brew style`, then updates the matching version in `README.md` with `bin/update-readme-version` and pushes `Bump <name> to <version>` to `main`.
 
 It only updates. Adding a new formula or cask stays manual (see below): it needs a description, `zap trash:` paths for casks, a README row, and an audit.
 
@@ -64,7 +64,7 @@ gh workflow run bump.yml --repo ernilambar/homebrew-tap -f formula=komit -f vers
    ```
    Note: these commands run against the installed tap at `$(brew --repo ernilambar/tap)`, not this working copy, so copy the new formula file there first (or push/pull) before running them.
 
-4. **Add it to the [Formulae](../README.md#formulae) table** in the README.
+4. **Add it to the [Formulae](../README.md#formulae) table** in the README, including its version in the Version column.
 
 ## Releasing a new version (e.g. domradar)
 
@@ -79,7 +79,12 @@ Automated for projects that trigger `bump.yml`; see [Automated releases](#automa
    ```
    This works for any formula in this tap (e.g. `bin/release-formula glot 1.0.9`), The version is inferred from the URL tag (an explicit `version` line, if present, is updated too). The old version and tag format are detected from the existing URL. The new release must contain a `<name>-darwin-arm64` asset.
 
-3. **Verify the update** (as done for `eyep` `1.2.0`):
+3. **Update the README version** (automated bumps do this already):
+   ```bash
+   bin/update-readme-version formula domradar 1.0.1
+   ```
+
+4. **Verify the update** (as done for `eyep` `1.2.0`):
    - If you ever need to update manually, always download to a file first before hashing (never pipe `curl` to `shasum`):
       ```bash
       curl -sLo /tmp/eyep "https://github.com/ernilambar/eyep/releases/download/v1.2.0/eyep-darwin-arm64"
@@ -107,7 +112,7 @@ Automated for projects that trigger `bump.yml`; see [Automated releases](#automa
 
 3. **Fill in `zap trash:`** with only the paths the app owns (its Application Support directory, or its log directory) and delete the TODO comment.
 
-4. **Audit** against the installed tap, then add the cask to the [Casks](../README.md#casks) table in the README:
+4. **Audit** against the installed tap, then add the cask to the [Casks](../README.md#casks) table in the README, including its version in the Version column:
    ```bash
    brew audit --cask --online ernilambar/tap/<name>
    ```
@@ -124,7 +129,12 @@ Automated for projects that trigger `bump.yml` with `-f kind=cask`; see [Automat
    ```
    The cask's `url` must interpolate `#{version}`; the script errors out otherwise.
 
-3. **Audit** (against the installed tap, as with formulae):
+3. **Update the README version** (automated bumps do this already):
+   ```bash
+   bin/update-readme-version cask teak 0.2.0
+   ```
+
+4. **Audit** (against the installed tap, as with formulae):
    ```bash
    brew audit --cask --online ernilambar/tap/teak
    ```

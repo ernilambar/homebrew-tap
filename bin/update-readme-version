@@ -1,0 +1,68 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Updates the version cell for one formula or cask in README.md.
+#
+# Usage: bin/update-readme-version <formula|cask> <name> <version>
+# Example: bin/update-readme-version formula glot 2.0.1
+
+kind, name, version = ARGV
+
+unless ARGV.length == 3 && %w[formula cask].include?(kind)
+  warn "Usage: bin/update-readme-version <formula|cask> <name> <version>"
+  exit 1
+end
+
+abort "Invalid name: #{name}" unless name.match?(/\A[a-z0-9][a-z0-9-]*\z/)
+
+version = version.delete_prefix("v")
+unless version.match?(/\A[0-9]+(\.[0-9]+)*([-+][0-9A-Za-z.-]+)?\z/)
+  abort "Invalid version: #{version}"
+end
+
+repo_root = File.expand_path("..", __dir__)
+readme_path = File.join(repo_root, "README.md")
+abort "README not found: #{readme_path}" unless File.exist?(readme_path)
+
+lines = File.readlines(readme_path)
+section = kind == "formula" ? "## Formulae" : "## Casks"
+
+section_index = lines.index { |line| line.strip == section }
+abort "Section not found in README.md: #{section}" unless section_index
+
+next_section_index = (section_index + 1...lines.length).find { |i| lines[i].start_with?("## ") } || lines.length
+row_pattern = /\A\|\s*\[#{Regexp.escape(name)}\]\([^)]*\)\s*\|/
+row_index = (section_index + 1...next_section_index).find { |i| lines[i].match?(row_pattern) }
+
+if row_index.nil?
+  warn "Warning: no README row for #{name}; skipping"
+  exit 0
+end
+
+line = lines[row_index]
+ending = line.end_with?("\n") ? "\n" : ""
+cells = line.chomp.split("|", -1)
+
+# A three-column markdown row splits into: leading empty cell, 3 cells, trailing empty cell.
+unless cells.length == 5
+  abort "Malformed README row for #{name} (expected 3 columns): #{line.chomp}"
+end
+
+version_cell = cells[2]
+cells[2] = if version_cell.strip.empty?
+             " #{version} "
+           else
+             version_cell.sub(/\S(?:.*\S)?/, version)
+           end
+
+new_line = cells.join("|") + ending
+
+if new_line == line
+  puts "README.md already at #{name} #{version}"
+  exit 0
+end
+
+lines[row_index] = new_line
+File.write(readme_path, lines.join)
+
+puts "Updated README.md: #{name} -> #{version}"
