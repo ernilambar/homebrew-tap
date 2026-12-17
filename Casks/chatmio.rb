@@ -1,6 +1,6 @@
 cask "chatmio" do
-  version "0.1.3"
-  sha256 "b350d1c6db32324baf97c4bf414314b899c1e08eb2d6f6968748a53713632840"
+  version "0.1.4"
+  sha256 "2e76a2e00134eeb8c37c3afed23d8c8826a14d4e45076ba958d2fbf017dc3caf"
 
   url "https://github.com/ernilambar/chatmio/releases/download/v#{version}/Chatmio-macos-arm64.zip"
   name "Chatmio"

@@ -31,7 +31,7 @@ brew trust ernilambar/tap
 
 | Cask | Version | Description |
 |------|---------|-------------|
-| [chatmio](https://github.com/ernilambar/chatmio) | 0.1.3 | Desktop client for OpenAI-compatible chat APIs. |
+| [chatmio](https://github.com/ernilambar/chatmio) | 0.1.4 | Desktop client for OpenAI-compatible chat APIs. |
 | [heycast](https://github.com/ernilambar/heycast) | 0.2.9 | Keyboard-driven launcher palette. |
 | [kaze](https://github.com/ernilambar/kaze) | 0.1.9 | Lightweight code and plain text editor. |
 | [stade](https://github.com/ernilambar/stade) | 0.1.1 | Run background scripts as launch agents. |
