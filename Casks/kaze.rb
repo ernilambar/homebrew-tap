@@ -1,6 +1,6 @@
 cask "kaze" do
-  version "0.1.9"
-  sha256 "2143cbbede29c200e6c127ef7bd011332b5bf5ca53d20312a924970413277737"
+  version "0.1.10"
+  sha256 "2f4eea5639079c028452b57a3eea8b202b754ccd25394150645cbf9e7ecffa09"
 
   url "https://github.com/ernilambar/kaze/releases/download/v#{version}/Kaze-macos-arm64.zip"
   name "Kaze"
