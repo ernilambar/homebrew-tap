@@ -4,8 +4,8 @@
 class Komit < Formula
   desc "AI commit messages from your staged diff"
   homepage "https://github.com/ernilambar/komit"
-  url "https://github.com/ernilambar/komit/releases/download/v0.1.14/komit-v0.1.14-darwin-arm64.tar.gz"
-  sha256 "41d2e0878f1d796bcece03ec0961ad8d3fee7348e6c0921271cd70a54eec404d"
+  url "https://github.com/ernilambar/komit/releases/download/v0.1.15/komit-v0.1.15-darwin-arm64.tar.gz"
+  sha256 "faf10661972a26e52f48aa1925bd5577100ad4a03323ff8a10e42e50f98ca724"
   license "MIT"
 
   depends_on arch: :arm64
