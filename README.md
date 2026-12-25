@@ -17,7 +17,7 @@ brew trust ernilambar/tap
 |---------|---------|-------------|
 | [depknot](https://github.com/ernilambar/depknot) | 0.1.1 | Dependency update advisor for Composer, npm, and pnpm. |
 | [domradar](https://github.com/ernilambar/domradar) | 1.0.2 | CLI tool to check domain name availability. |
-| [epfix](https://github.com/ernilambar/epfix) | 0.1.3 | Fix episode names in place. |
+| [epfix](https://github.com/ernilambar/epfix) | 0.1.4 | Fix episode names in place. |
 | [eyep](https://github.com/ernilambar/eyep) | 1.2.0 | Inspect geographical and network details for an IP address or local machine. |
 | [glot](https://github.com/ernilambar/glot-cli) | 2.0.0 | CLI tool for translating WordPress `.po` files using any OpenAI-compatible backend. |
 | [hutch](https://github.com/ernilambar/hutch) | 0.1.3 | Turn a GitHub pull request into a local review bundle and an agent-ready prompt. |
