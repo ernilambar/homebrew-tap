@@ -4,8 +4,8 @@
 class Hutch < Formula
   desc "Turn a GitHub pull request into a local review bundle and an agent-ready prompt"
   homepage "https://github.com/ernilambar/hutch"
-  url "https://github.com/ernilambar/hutch/releases/download/v0.1.3/hutch-darwin-arm64"
-  sha256 "ed71d77dcae292f8c8ce9941e15dd3f98858609fddd832a125e3ee61e37dfb6c"
+  url "https://github.com/ernilambar/hutch/releases/download/v0.1.4/hutch-darwin-arm64"
+  sha256 "7416ebf4272f90183bb3343041ce0999cc10d96c25c9563a6f59f873bc5a6098"
   license "MIT"
 
   depends_on arch: :arm64
