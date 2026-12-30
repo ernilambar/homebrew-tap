@@ -22,7 +22,7 @@ brew trust ernilambar/tap
 | [glot](https://github.com/ernilambar/glot-cli) | 2.0.0 | CLI tool for translating WordPress `.po` files using any OpenAI-compatible backend. |
 | [hutch](https://github.com/ernilambar/hutch) | 0.1.4 | Turn a GitHub pull request into a local review bundle and an agent-ready prompt. |
 | [komit](https://github.com/ernilambar/komit) | 0.1.18 | AI commit messages from your staged diff. |
-| [skycast](https://github.com/ernilambar/skycast) | 1.0.5 | Terminal weather app. |
+| [skycast](https://github.com/ernilambar/skycast) | 1.1.0 | Terminal weather app. |
 | [uplet](https://github.com/ernilambar/uplet) | 1.0.1 | Checks if a URL is up and the page actually exists, not just a soft 404. |
 | [wxbot](https://github.com/ernilambar/wxbot) | 0.3.4 | AI weather assistant in your terminal. |
 | [zaid](https://github.com/ernilambar/zaid) | 3.0.5 | AI-powered CLI toolkit. |

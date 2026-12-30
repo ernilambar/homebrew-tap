@@ -4,8 +4,8 @@
 class Skycast < Formula
   desc "Terminal weather app"
   homepage "https://github.com/ernilambar/skycast"
-  url "https://github.com/ernilambar/skycast/releases/download/v1.0.5/skycast-darwin-arm64"
-  sha256 "c97aa8bd3fdc830ac31cfb827c67bb92f4165fdb89c0308544636c54aab9c161"
+  url "https://github.com/ernilambar/skycast/releases/download/v1.1.0/skycast-darwin-arm64"
+  sha256 "3e9595b3959371e77036700cd5640902160796db02037f34335cf20ac3ac1194"
   license "MIT"
 
   depends_on arch: :arm64
