@@ -50,6 +50,10 @@ old_version = version_match ? version_match[1] : tag_version
 
 abort "#{formula_name} is already at version #{new_version}" if old_version == new_version
 
+# Gem::Version rejects "+build" metadata, so compare without it.
+new_parsed, old_parsed = [new_version, old_version].map { |v| Gem::Version.new(v.sub(/\+.*/, "")) }
+abort "#{formula_name} is at #{old_version}; refusing to downgrade to #{new_version}" if new_parsed < old_parsed
+
 puts "Releasing #{formula_name}: #{old_version} -> #{new_version}"
 
 def github_digests(url)

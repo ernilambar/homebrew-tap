@@ -44,6 +44,10 @@ old_version = version_match[1]
 
 abort "#{cask_name} is already at version #{new_version}" if old_version == new_version
 
+# Gem::Version rejects "+build" metadata, so compare without it.
+new_parsed, old_parsed = [new_version, old_version].map { |v| Gem::Version.new(v.sub(/\+.*/, "")) }
+abort "#{cask_name} is at #{old_version}; refusing to downgrade to #{new_version}" if new_parsed < old_parsed
+
 url_match = content.match(/^\s*url\s+"([^"]+)"/)
 abort "No url line found in #{cask_path}" unless url_match
 url_template = url_match[1]
