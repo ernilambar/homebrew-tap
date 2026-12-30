@@ -4,8 +4,8 @@
 class Eyep < Formula
   desc "Inspect geographical and network details for an IP address or local machine"
   homepage "https://github.com/ernilambar/eyep"
-  url "https://github.com/ernilambar/eyep/releases/download/v1.2.0/eyep-darwin-arm64"
-  sha256 "b2824356859f525a5f4433586c0e6c2f5e971b65ea637f5a9f75af4885c1b409"
+  url "https://github.com/ernilambar/eyep/releases/download/v1.3.0/eyep-darwin-arm64"
+  sha256 "9b0f604f81745a20ba6ee7f25fd5ac355460a0bd293b27cd68a8a43aadd083b1"
   license "MIT"
 
   depends_on arch: :arm64
