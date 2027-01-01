@@ -1,6 +1,6 @@
 cask "mitika" do
-  version "0.1.0"
-  sha256 "0e67710c94fbf5cfc0ace5360a9ef9a722d26d65e2909fd67bf77f5d9295fc44"
+  version "0.1.1"
+  sha256 "33ded6098d826babdf8bea8bb038681d1a8034e8a2ccb8067a83f3cfa74e01b2"
 
   url "https://github.com/ernilambar/mitika/releases/download/v#{version}/Mitika-macos-arm64.zip"
   name "Mitika"
