@@ -31,7 +31,7 @@ brew trust ernilambar/tap
 
 | Cask | Version | Description |
 |------|---------|-------------|
-| [chatmio](https://github.com/ernilambar/chatmio) | 0.1.4 | Desktop client for OpenAI-compatible chat APIs. |
+| [chatmio](https://github.com/ernilambar/chatmio) | 0.1.5 | Desktop client for OpenAI-compatible chat APIs. |
 | [heycast](https://github.com/ernilambar/heycast) | 0.2.11 | Keyboard-driven launcher palette. |
 | [kaze](https://github.com/ernilambar/kaze) | 0.1.12 | Lightweight code and plain text editor. |
 | [mitika](https://github.com/ernilambar/mitika) | 0.1.1 | Nepali date and calendar in the menu bar. |
